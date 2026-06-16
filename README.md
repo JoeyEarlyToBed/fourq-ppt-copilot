@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# 4Q PPT Copilot
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI辅助4Q报告制作工作台 - 浏览器端PPT/Excel生成工具
 
-Currently, two official plugins are available:
+> 帮助CQE客户质量工程师将客诉材料快速转换为标准四象限4Q PPT报告
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 在线演示
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[https://6ggzyy22zq2pi.ok.kimi.link](https://6ggzyy22zq2pi.ok.kimi.link)
 
-## Expanding the ESLint configuration
+## 核心功能
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **材料上传** - 拖拽上传PDF/Word/Excel/PPT/图片/文本
+- **AI处理** - 自动解析材料、抽取4Q字段、生成草稿（演示模式）
+- **4Q编辑工作台** - 四象限布局在线编辑（Complaint / Key Data / Root Cause / Actions）
+- **缺失项检查** - 实时检查必填字段完整性
+- **PPT导出** - 使用PptxGenJS导出标准KUKA 4Q格式PPTX
+- **Excel导入/导出** - 单行数据导出、固定格式Excel导入自动填充
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 技术栈
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| 层级 | 技术 |
+|------|------|
+| 构建 | Vite |
+| 框架 | React + TypeScript |
+| UI | shadcn/ui + Tailwind CSS |
+| 状态管理 | Zustand（内存态，无持久化） |
+| PPT导出 | PptxGenJS |
+| Excel处理 | exceljs（导出含图片嵌入） / SheetJS（导入解析） |
+| 测试 | Vitest |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 安全约束
+
+- 无后端存储，所有数据在浏览器内存中处理
+- 不使用localStorage/IndexedDB保存客户材料
+- 页面关闭后数据自动清除
+- AI生成内容均为草稿，需人工确认
+
+## 快速开始
+
+```bash
+git clone https://github.com/JoeyEarlyToBed/fourq-ppt-copilot.git
+cd fourq-ppt-copilot
+npm install
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 目录结构
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/         # UI组件（PptxPreview, FourQEditor等）
+├── pages/              # 四个主要页面（Upload/Processing/Editor/Export）
+├── services/           # 导出服务（pptxExport, excelExport, excelImport）
+├── store/              # Zustand状态管理
+├── types/              # TypeScript类型定义
+└── __tests__/          # 测试用例
+```
+
+## 贡献
+
+请阅读 [STYLE_GUIDE.md](./STYLE_GUIDE.md) 了解代码风格规范。
+
+## License
+
+MIT
